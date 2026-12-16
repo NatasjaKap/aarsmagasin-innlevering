@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innlevering til Drivhuset Årsmagasin</title>
+<meta name="claude:search" content="En prototype av en innleveringsside for Drivhuset Årsmagasin. Studenter finner frister, krav til artikler og bilder, en artikkelmal, en sjekkliste og et demo-skjema for å levere tekst og bilder. Redaksjonell magasinstil med rød forside-illustrasjon. Også kalt bidragsyterguide, innleveringsportal eller skrivehåndbok.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141218);--ink:light-dark(#15131a,#f2eef0);--soft:light-dark(#5b5560,#b9b2bb);
+--red:light-dark(#e8432c,#a8301f);--redink:#fff;--lemon:#ffd23f;--paper:light-dark(#f6f2ee,#1e1b22);--line:light-dark(#e2dbd6,#34303a);
+--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+p{max-width:66ch}a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.logo{font-family:"DM Serif Display",Georgia,serif;font-size:22px;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--red);font-weight:400}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--paper)}
+nav a.cta{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{background:var(--red);color:var(--redink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .lead{color:#fff;opacity:.92}
+.next{display:flex;gap:18px;align-items:center;background:rgba(0,0,0,.18);border-radius:14px;padding:16px 20px;margin:24px 0 8px;max-width:520px}
+.next .n{font-family:"DM Serif Display",Georgia,serif;font-size:56px;line-height:1;color:var(--lemon)}
+.next small{display:block;opacity:.85}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;font:inherit;font-weight:700;cursor:pointer;background:transparent;color:inherit}
+.btn.fill{background:var(--lemon);border-color:var(--lemon);color:#15131a}
+.cover svg{width:100%;height:auto;display:block;max-height:520px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.cover{max-width:380px;margin:0 auto}}
+
+/* timeline */
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.steps li{position:relative;padding:28px 14px 0 0;border-top:4px solid var(--line)}
+.steps li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--line)}
+.steps li.done{border-color:var(--ink)}.steps li.done::before{background:var(--ink);border-color:var(--ink)}
+.steps li.now{border-top-color:var(--red)}.steps li.now::before{border-color:var(--red);background:var(--lemon)}
+.steps .d{font-weight:700;font-size:15px}.steps .t{font-family:"DM Serif Display",Georgia,serif;font-size:21px;line-height:1.15;margin:2px 0 4px}
+.steps .x{font-size:14px;color:var(--soft)}
+.steps li.now .d{color:var(--red)}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.steps li{border-top:0;border-left:4px solid var(--line);padding:0 0 22px 24px}.steps li::before{top:0;left:-12px}.steps li.done{border-left-color:var(--ink)}.steps li.now{border-left-color:var(--red)}}
+
+/* types */
+.alt{background:var(--paper)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:24px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.types{display:grid;gap:14px}
+.type .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.type b{font-size:17px}.type span{color:var(--soft);font-size:14px}
+.bar{height:14px;background:var(--line);border-radius:7px;margin-top:6px;position:relative}
+.bar i{position:absolute;top:0;bottom:0;background:var(--red);border-radius:7px}
+.anat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.anat dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px}
+.anat dt{font-weight:700}.anat dd{margin:0;color:var(--soft)}
+.anat .k{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--red);margin-right:8px;vertical-align:-1px}
+
+/* images */
+.sizes{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-top:20px}
+.pg{display:flex;flex-direction:column;gap:6px}
+.pg .box{background:var(--paper);border:2px solid var(--ink);border-radius:4px;position:relative;width:130px;height:184px}
+.pg .box i{position:absolute;background:var(--red);opacity:.9}
+.pg b{font-size:15px}.pg span{font-size:14px;color:var(--soft)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:32px}
+.rules h3{font-size:20px}
+.rules p{margin:0;color:var(--soft)}
+.big{font-family:"DM Serif Display",Georgia,serif;font-size:40px;line-height:1;color:var(--red);margin-bottom:6px}
+
+/* template */
+.tpl{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tpl .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.tpl pre{margin:0;padding:18px;font:14px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.small{min-height:40px;padding:0 14px;font-size:14px}
+
+/* checklist */
+.check{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.check label{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--paper);cursor:pointer;min-height:48px}
+.check input{width:22px;height:22px;accent-color:var(--red);flex:none;margin:1px 0 0}
+.check input:checked+span{text-decoration:line-through;color:var(--soft)}
+.prog{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700}
+.prog .bar{flex:1;margin:0}
+
+/* form */
+.formband{background:var(--ink);color:var(--bg)}
+.formband .lead,.formband .note{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:24px}
+form .full{grid-column:1/-1}
+@media(max-width:700px){form{grid-template-columns:1fr}}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+input[type=text],input[type=email],select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid transparent;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+.drop{border:2px dashed color-mix(in srgb,var(--bg) 50%,transparent);border-radius:12px;padding:18px;display:grid;gap:8px;text-align:center}
+.drop input{font-size:15px;color:inherit}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:6px;text-align:left}
+.thumbs figure{margin:0;background:var(--bg);color:var(--ink);border-radius:10px;overflow:hidden;font-size:13px}
+.thumbs img{width:100%;height:90px;object-fit:cover;display:block}
+.thumbs figcaption{padding:6px 8px}
+.thumbs .ok{color:var(--ok);font-weight:700}.thumbs .bad{color:var(--bad);font-weight:700}
+.done{display:none;background:var(--lemon);color:#15131a;border-radius:14px;padding:22px;margin-top:20px}
+.done.show{display:block}
+.done h3{margin-bottom:.2em}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#top">Drivhuset Årsmagasin <b>2027</b></a>
+  <nav aria-label="Hovedmeny">
+    <a href="#frister">Frister</a><a href="#artikler">Artikler</a><a href="#bilder">Bilder</a><a href="#mal">Mal</a><a href="#sjekkliste">Sjekkliste</a><a class="cta" href="#lever">Lever</a>
+  </nav>
+</div></header>
+
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Slik leverer du tekst og bilder til Drivhuset Årsmagasin</h1>
+    <p class="lead">Her finner du frister, krav til artikler og bilder, en mal du kan skrive i, og en sjekkliste før du leverer. Alt du trenger på én side.</p>
+    <div class="next" id="next"></div>
+    <div class="btns"><a class="btn fill" href="#lever">Lever bidrag</a><a class="btn" href="#mal">Last ned mal</a></div>
+  </div>
+  <div class="cover" aria-hidden="true">
+    <svg viewBox="0 0 400 480">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3fd0"/><stop offset="1" stop-color="#7f8cff"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a8f"/><stop offset="1" stop-color="#0e1650"/></linearGradient>
+      </defs>
+      <ellipse cx="205" cy="462" rx="170" ry="14" fill="#000" opacity=".22"/>
+      <g transform="rotate(-7 200 240)"><rect x="78" y="40" width="270" height="380" rx="4" fill="#fff" opacity=".55"/></g>
+      <g transform="rotate(3 200 240)">
+        <rect x="58" y="34" width="290" height="410" rx="4" fill="#fff"/>
+        <rect x="70" y="46" width="266" height="386" fill="url(#sky)"/>
+        <circle cx="262" cy="190" r="46" fill="#ffd23f"/>
+        <path d="M70 300 L140 220 L188 268 L236 214 L336 300 Z" fill="#4a57d9"/>
+        <path d="M140 220 L160 244 L150 246 L132 230 Z M236 214 L258 238 L244 240 Z" fill="#fff" opacity=".85"/>
+        <path d="M70 300 H336 V432 H70 Z" fill="url(#sea)"/>
+        <path d="M70 330 C120 320 160 342 210 332 S300 322 336 334" stroke="#7f8cff" stroke-width="3" fill="none" opacity=".6"/>
+        <path d="M70 362 C130 352 170 372 230 362 S300 354 336 364" stroke="#7f8cff" stroke-width="3" fill="none" opacity=".4"/>
+        <text x="84" y="92" font-family="DM Serif Display, Georgia, serif" font-size="46" fill="#fff">Drivhuset</text><text x="86" y="104" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#fff" letter-spacing="1">ÅRSMAGASIN</text>
+        <rect x="84" y="114" width="74" height="26" rx="3" fill="#e8432c"/>
+        <text x="94" y="133" font-family="Inter, sans-serif" font-weight="700" font-size="16" fill="#fff">2027</text>
+        <text x="84" y="384" font-family="DM Serif Display, Georgia, serif" font-size="26" fill="#fff">Året vi husker</text>
+        <text x="84" y="408" font-family="Inter, sans-serif" font-size="13" fill="#fff" opacity=".85">Reportasjer · Intervjuer · Foto</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band" id="frister"><div class="wrap">
+  <h2>Seks frister fra idé til trykk</h2>
+  <p class="lead">Lever i tide. Redaksjonen trenger hver frist for å rekke korrektur og trykk. Den markerte fristen er den neste.</p>
+  <ol class="steps" id="steps"></ol>
+  <p class="note">Datoer, tegngrenser og kontaktinfo på denne siden er eksempler i prototypen.</p>
+</div></section>
+
+<section class="band alt" id="artikler"><div class="wrap">
+  <h2>Velg sjanger, hold deg innenfor lengden</h2>
+  <p class="lead">Lengden teller tegn med mellomrom. Teksten skal leveres som Word-fil (.docx) med navnet <b>Etternavn_Tittel.docx</b>.</p>
+  <div class="two">
+    <div class="types" id="types"></div>
+    <div class="anat">
+      <h3>Slik bygger du opp teksten</h3>
+      <dl id="anat"></dl>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="bilder"><div class="wrap">
+  <h2>Bilder må tåle trykk: minst 300 dpi i full størrelse</h2>
+  <p class="lead">Et bilde som ser skarpt ut på skjermen, kan bli uskarpt på papir. Sjekk at bildet har nok piksler for plassen det skal ha i magasinet (A4).</p>
+  <div class="sizes" id="sizes"></div>
+  <div class="rules" id="rules"></div>
+</div></section>
+
+<section class="band alt" id="mal"><div class="wrap two" style="margin-top:0;align-items:start">
+  <div>
+    <h2>Skriv rett inn i malen</h2>
+    <p class="lead">Kopier malen inn i et nytt Word-dokument og bytt ut teksten. Da får redaksjonen alle delene de trenger, i riktig rekkefølge.</p>
+    <p>Malen gjelder alle sjangre. Kronikker trenger ikke mellomtitler, og kortsaker kan droppe ingressen.</p>
+  </div>
+  <div class="tpl">
+    <div class="bar2"><span>Etternavn_Tittel.docx</span><button class="btn small" id="copy" type="button">Kopier mal</button></div>
+<pre id="tpl">SJANGER: Reportasje / Intervju / Kronikk / Kortsak
+TEGN: (antall tegn med mellomrom)
+
+TITTEL:
+Kort og fengende, maks 60 tegn
+
+INGRESS:
+2–3 setninger som får leseren til å lese videre.
+
+BRØDTEKST:
+Start med det viktigste.
+
+MELLOMTITTEL:
+Brødtekst fortsetter …
+
+SITAT TIL UTHEVING:
+«Én setning fra teksten som kan stå stort.»
+
+BILDETEKSTER:
+Etternavn_01.jpg – Hva skjer på bildet? Foto: Fornavn Etternavn
+Etternavn_02.jpg – …
+
+BYLINE:
+Tekst: Fornavn Etternavn, studieprogram</pre>
+  </div>
+</div></section>
+
+<section class="band" id="sjekkliste"><div class="wrap">
+  <h2>Gå gjennom listen før du leverer</h2>
+  <p class="lead">Hakene lagres i nettleseren din, så du kan komme tilbake senere.</p>
+  <div class="prog"><span id="pct">0 av 0</span><div class="bar"><i id="pbar" style="width:0"></i></div></div>
+  <ul class="check" id="check"></ul>
+</div></section>
+
+<section class="band formband" id="lever"><div class="wrap">
+  <h2>Lever bidraget ditt</h2>
+  <p class="lead">Fyll inn skjemaet og legg ved tekst og bilder. Bildene sjekkes for oppløsning med en gang du velger dem.</p>
+  <p class="note">Prototype: skjemaet sender ingenting.</p>
+  <form id="form" novalidate>
+    <label class="f">Navn<input type="text" id="navn" required autocomplete="name" value="Ingrid Solberg"></label>
+    <label class="f">E-post<input type="email" id="epost" required autocomplete="email" value="ingrid.solberg@student.eksempel.no"></label>
+    <label class="f">Studieprogram<input type="text" id="studie" value="Journalistikk, 2. år"></label>
+    <label class="f">Sjanger<select id="sjanger"></select></label>
+    <label class="f full">Arbeidstittel<input type="text" id="tittel" required value="Natten biblioteket aldri sover"></label>
+    <div class="drop">
+      <b>Tekst (.docx)</b>
+      <input type="file" id="tekst" accept=".docx,.doc,.odt">
+      <span class="note" id="tekstinfo">Ingen fil valgt</span>
+    </div>
+    <div class="drop">
+      <b>Bilder (.jpg, .tif, .png)</b>
+      <input type="file" id="bilder" accept="image/*" multiple>
+      <span class="note" id="bildeinfo">Ingen bilder valgt</span>
+    </div>
+    <div class="full thumbs" id="thumbs"></div>
+    <label class="f full">Kommentar til redaksjonen<textarea id="kommentar" placeholder="Fortell gjerne om bildene, kilder eller ting vi bør vite."></textarea></label>
+    <label class="full" style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="samtykke" style="width:22px;height:22px;accent-color:var(--lemon);flex:none;margin-top:2px"><span>Jeg bekrefter at jeg har rett til å bruke bildene, og at personene på dem har sagt ja til å bli publisert.</span></label>
+    <div class="full"><button class="btn fill" type="submit">Send inn bidrag</button> <span id="err" style="margin-left:12px;font-weight:600"></span></div>
+  </form>
+  <div class="done" id="done" role="status"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>Redaksjonen, Drivhuset Årsmagasin 2027</b><br>Spørsmål? Kontakt redaksjonen (e-postadresse fylles inn) · <a href="https://www.drivhuset.no">www.drivhuset.no</a></div>
+  <div class="note">Prototype laget for å vise oppsett og innhold. Ingen data lagres eller sendes.</div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mnd=['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
+const fmt=d=>d.getDate()+'. '+mnd[d.getMonth()];
+
+const steps=[
+ {d:[2027,1,15],t:'Idé og pitch',x:'Send en kort beskrivelse av saken og hvilken sjanger du tenker.'},
+ {d:[2027,2,12],t:'Første utkast',x:'Helt utkast. Redaktøren gir tilbakemelding innen en uke.'},
+ {d:[2027,3,1],t:'Bilder',x:'Alle bilder i full oppløsning, med bildetekst og fotograf.'},
+ {d:[2027,3,19],t:'Endelig tekst',x:'Ferdig tekst etter tilbakemeldingene.'},
+ {d:[2027,4,9],t:'Korrektur',x:'Du får se siden din ferdig satt og godkjenner den.'},
+ {d:[2027,5,14],t:'Trykk',x:'Magasinet sendes til trykk. Lansering i juni.'}
+].map(s=>({...s,date:new Date(s.d[0],s.d[1]-1,s.d[2])}));
+const today=new Date();today.setHours(0,0,0,0);
+const ni=steps.findIndex(s=>s.date>=today);
+$('steps').innerHTML=steps.map((s,i)=>`<li class="${i<ni||ni<0?'done':i===ni?'now':''}"><div class="d">${fmt(s.date)} ${s.date.getFullYear()}</div><div class="t">${s.t}</div><div class="x">${s.x}</div></li>`).join('');
+if(ni>=0){const s=steps[ni],days=Math.round((s.date-today)/864e5);
+ $('next').innerHTML=`<div class="n">${days}</div><div><small>dager til neste frist</small><b>${s.t}</b>, ${fmt(s.date)}</div>`;}
+else $('next').innerHTML='<div><b>Alle frister for i år er passert.</b><small>Takk for bidragene!</small></div>';
+
+const types=[
+ {n:'Reportasje',min:8000,max:12000,x:'Du er på stedet. Scener, mennesker, detaljer.',b:'3–6 bilder'},
+ {n:'Intervju / portrett',min:6000,max:9000,x:'Ett menneske, én historie.',b:'2–4 bilder'},
+ {n:'Kronikk',min:4000,max:5500,x:'Din mening, godt begrunnet.',b:'1 portrett'},
+ {n:'Kortsak',min:1200,max:2000,x:'Én ting som skjedde, kort fortalt.',b:'1 bilde'}
+];
+const top=13000;
+$('types').innerHTML=types.map(t=>`<div class="type"><div class="row"><b>${t.n}</b><span>${t.min.toLocaleString('nb-NO')}–${t.max.toLocaleString('nb-NO')} tegn · ${t.b}</span></div><div class="bar"><i style="left:${t.min/top*100}%;width:${(t.max-t.min)/top*100}%"></i></div><span>${t.x}</span></div>`).join('');
+$('sjanger').innerHTML=types.map(t=>`<option>${t.n}</option>`).join('');
+
+const anat=[['Tittel','Maks 60 tegn. Si hva saken handler om.'],['Ingress','2–3 setninger, i fet skrift i Word.'],['Brødtekst','Ingen egen formatering. Ett mellomrom etter punktum.'],['Mellomtitler','Cirka hver 2 500 tegn i lengre saker.'],['Sitat til utheving','Én setning redaksjonen kan sette stort.'],['Bildetekster','Bakerst i dokumentet, med filnavn og fotograf.'],['Byline','Navn og studieprogram.']];
+$('anat').innerHTML=anat.map(a=>`<dt><span class="k"></span>${a[0]}</dt><dd>${a[1]}</dd>`).join('');
+
+const sizes=[
+ {n:'Helside',px:'2480 × 3508 px',r:[0,0,100,100]},
+ {n:'Halvside',px:'2480 × 1754 px',r:[0,0,100,50]},
+ {n:'Kvartside',px:'1240 × 1754 px',r:[0,0,50,50]},
+ {n:'Portrett i spalte',px:'800 × 1000 px',r:[0,0,33,30]}
+];
+$('sizes').innerHTML=sizes.map(s=>`<div class="pg"><div class="box"><i style="left:${s.r[0]}%;top:${s.r[1]}%;width:${s.r[2]}%;height:${s.r[3]}%"></i></div><b>${s.n}</b><span>minst ${s.px}</span></div>`).join('');
+
+const rules=[
+ {b:'3000 px',t:'Lange siden',x:'Minst 3000 piksler på den lengste siden gir rom for de fleste plasseringer.'},
+ {b:'JPG / TIFF',t:'Original fil',x:'Lever originalen fra kamera eller mobil. Ikke bilder sendt via Messenger, Snap eller skjermbilder.'},
+ {b:'_01',t:'Filnavn',x:'Etternavn_01.jpg, Etternavn_02.jpg … i samme rekkefølge som bildetekstene.'},
+ {b:'Ja',t:'Samtykke',x:'Alle som kan kjennes igjen på bildet, må ha sagt ja til å bli publisert.'}
+];
+$('rules').innerHTML=rules.map(r=>`<div><div class="big">${r.b}</div><h3>${r.t}</h3><p>${r.x}</p></div>`).join('');
+
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('tpl').textContent);e.target.textContent='Kopiert!'}catch{e.target.textContent='Marker og kopier selv'}setTimeout(()=>e.target.textContent='Kopier mal',2000)});
+
+const checks=['Teksten er innenfor tegngrensen for sjangeren','Tittel, ingress og byline er med','Filen heter Etternavn_Tittel.docx','Noen andre har lest korrektur på teksten','Kilder og sitater er sjekket, og de intervjuede har godkjent sitatene','Bildene er originalfiler på minst 3000 px','Bildefilene heter Etternavn_01.jpg osv.','Hvert bilde har bildetekst og fotograf','Alle på bildene har gitt samtykke'];
+let saved={};try{saved=JSON.parse(localStorage.getItem('aarsmag-sjekk')||'{}')}catch{}
+$('check').innerHTML=checks.map((c,i)=>`<li><label><input type="checkbox" id="c${i}" ${saved[i]?'checked':''}><span>${c}</span></label></li>`).join('');
+const prog=()=>{const n=checks.filter((c,i)=>$('c'+i).checked).length;$('pct').textContent=`${n} av ${checks.length}`;$('pbar').style.width=n/checks.length*100+'%'};
+$('check').addEventListener('change',()=>{const s={};checks.forEach((c,i)=>s[i]=$('c'+i).checked);try{localStorage.setItem('aarsmag-sjekk',JSON.stringify(s))}catch{}prog()});
+prog();
+
+$('tekst').addEventListener('change',e=>{const f=e.target.files[0];$('tekstinfo').textContent=f?`${f.name} · ${(f.size/1024).toFixed(0)} KB`:'Ingen fil valgt'});
+let imgs=[];
+$('bilder').addEventListener('change',async e=>{
+ const files=[...e.target.files];imgs=[];
+ $('bildeinfo').textContent=files.length?`${files.length} bilde${files.length>1?'r':''} valgt`:'Ingen bilder valgt';
+ for(const f of files){
+  const url=URL.createObjectURL(f);
+  const im=new Image();
+  await new Promise(r=>{im.onload=im.onerror=r;im.src=url});
+  const w=im.naturalWidth,h=im.naturalHeight,ok=Math.max(w,h)>=3000;
+  imgs.push({name:f.name,url,w,h,ok});
+ }
+ $('thumbs').innerHTML=imgs.map(i=>`<figure><img src="${i.url}" alt=""><figcaption>${esc(i.name)}<br>${i.w} × ${i.h} px<br><span class="${i.ok?'ok':'bad'}">${i.ok?'God nok for trykk':'For lav oppløsning'}</span></figcaption></figure>`).join('');
+});
+
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const miss=[];
+ if(!$('navn').value.trim())miss.push('navn');
+ if(!/\S+@\S+\.\S+/.test($('epost').value))miss.push('gyldig e-post');
+ if(!$('tittel').value.trim())miss.push('arbeidstittel');
+ if(!$('samtykke').checked)miss.push('bekreftelse om samtykke');
+ if(miss.length){$('err').textContent='Mangler: '+miss.join(', ');return}
+ $('err').textContent='';
+ const low=imgs.filter(i=>!i.ok).length;
+ $('done').innerHTML=`<h3>Takk, ${esc($('navn').value.trim().split(' ')[0])}!</h3><p>«${esc($('tittel').value.trim())}» (${esc($('sjanger').value)}) er registrert med ${$('tekst').files.length?'tekstfil':'ingen tekstfil'} og ${imgs.length} bilde${imgs.length===1?'':'r'}.${low?` ${low} bilde${low>1?'r':''} har for lav oppløsning; redaksjonen tar kontakt.`:''} Du får en bekreftelse på e-post.</p><p class="note" style="color:#15131a">Prototype: ingenting ble sendt.</p>`;
+ $('done').classList.add('show');$('done').scrollIntoView({block:'center'});
+});
+}
+</script>
+</body>
+</html>
