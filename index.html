@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Guide og retningslinjer for studentbedrifter som skal skrive artikkel til Drivhuset Årsmagasin. Viser grenser for overskrift og antall ord, hvordan artikkelen settes opp, krav til tekst og bilder, en huskeliste, en mal og en sjekk før levering som zip-fil på e-post. Redaksjonell magasinstil med rød forside og illustrert artikkeloppslag. Også kalt bidragsyterguide, skrivehåndbok eller innleveringsportal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#06142a);--ink:light-dark(#0a1d38,#e6e8eb);--soft:light-dark(#4a5668,#aab3c0);--navy:#0a1d38;--coral:#fb585c;--grey:#e6e8eb;
@@ -32,8 +32,8 @@ p{max-width:66ch}a{color:inherit}
 /* nav */
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
-.logo{font-family:"DM Serif Display",Georgia,serif;font-size:22px;text-decoration:none;white-space:nowrap}
-.logo{font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:.5px;text-transform:uppercase}.logo b{color:var(--coral);font-weight:400}.logo small{font-family:Inter,sans-serif;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;margin-left:8px;color:var(--soft)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;flex:none}.logo img{height:26px;width:auto;display:block;border-radius:4px}.logo small{font-size:14px;font-weight:600;color:var(--soft)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img{background:#fff;padding:5px 8px;height:34px}}:root[data-theme=dark] .logo img{background:#fff;padding:5px 8px;height:34px}
 nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
 nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
 nav a:hover,nav a:focus-visible{background:var(--paper)}
@@ -142,7 +142,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 <body>
 
 <header><div class="wrap">
-  <a class="logo" href="#top">Driv<b>huset</b><small>Årsmagasin</small></a>
+  <a class="logo" href="#top"><img src="logo-beskaaret.png" alt="Drivhuset" width="873" height="154"><small>Årsmagasin</small></a>
   <nav aria-label="Innhold">
     <a href="#grenser">Grenser</a><a href="#oppsett">Oppsett</a><a href="#tekst">Tekst</a><a href="#bilder">Bilder</a><a href="#mal">Mal</a><a href="#huskeliste">Huskeliste</a><a class="cta" href="#levering">Levering</a>
   </nav>
@@ -176,7 +176,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
         <path d="M70 300 H336 V432 H70 Z" fill="url(#sea)"/>
         <path d="M70 330 C120 320 160 342 210 332 S300 322 336 334" stroke="#fb585c" stroke-width="3" fill="none" opacity=".7"/>
         <path d="M70 362 C130 352 170 372 230 362 S300 354 336 364" stroke="#e6e8eb" stroke-width="3" fill="none" opacity=".35"/>
-        <text x="84" y="104" font-family="Anton, Impact, sans-serif" font-size="58" fill="#0a1d38">DRIV<tspan fill="#fb585c">HUSET</tspan></text>
+        <image href="logo-beskaaret.png" x="84" y="62" width="238" height="42"/>
         <text x="86" y="124" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#0a1d38" letter-spacing="1">ÅRSMAGASIN</text>
         <text x="84" y="384" font-family="DM Serif Display, Georgia, serif" font-size="26" fill="#fff">Året vi husker</text>
         <text x="84" y="408" font-family="Inter, sans-serif" font-size="13" fill="#fff" opacity=".85">Studentbedriftene forteller</text>
