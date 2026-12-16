@@ -290,9 +290,9 @@ Bilde 2: …</pre>
 
 <section class="band dark" id="levering"><div class="wrap">
   <h2>Levering: én zip-mappe på e-post</h2>
-  <p class="lead">Alt til artikkelen skal sendes i en zip-mappe med navnet på bedriften, innen fristen, til Julie.</p>
+  <p class="lead">Alt til artikkelen skal sendes i en zip-mappe med navnet på bedriften, innen fristen, til Natasja.</p>
   <div class="mail">
-    <div><span>Lever artikkelen og andre spørsmål</span><b>Julie</b><a href="mailto:julie@drivhuset.no">julie@drivhuset.no</a></div>
+    <div><span>Lever artikkelen og andre spørsmål</span><b>Natasja</b><a href="mailto:natasja@drivhuset.no">natasja@drivhuset.no</a></div>
     <div><span>Spørsmål om tekstlig innhold</span><b>Tobias</b><a href="mailto:tobias@drivhuset.no">tobias@drivhuset.no</a></div>
     <div><span>Trenger du inspirasjon?</span><b>Tidligere årsmagasin</b><a href="https://www.drivhuset.no">www.drivhuset.no</a></div>
   </div>
@@ -409,7 +409,7 @@ $('form').addEventListener('submit',e=>{
  const zip=(bedrift||'Bedriftsnavn').replace(/[\\/:*?"<>|]/g,'')+'.zip';
  $('result').innerHTML=(todo.length?`<h3>Nesten klart: ${todo.length} ting gjenstår</h3><ul>${todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`<h3>Alt ser bra ut!</h3>`)
   +(ok.length?`<p><b>I orden:</b> ${ok.map(esc).join(' · ')}</p>`:'')
-  +`<p>Pakk alt i <code>${esc(zip)}</code> og send til <b>julie@drivhuset.no</b> innen fristen.</p>`;
+  +`<p>Pakk alt i <code>${esc(zip)}</code> og send til <b>natasja@drivhuset.no</b> innen fristen.</p>`;
  $('result').classList.add('show');$('result').scrollIntoView({block:'nearest'});
 });
 }
