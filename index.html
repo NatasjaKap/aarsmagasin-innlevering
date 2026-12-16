@@ -73,7 +73,6 @@ nav a.cta{background:var(--ink);color:var(--bg)}
 .spread .pg{display:grid;gap:8px;align-content:start}
 .spread .img{background:linear-gradient(160deg,#1d3a66,#0a1d38);border-radius:4px;position:relative}
 .spread .img::after{content:"";position:absolute;right:14%;top:18%;width:18%;aspect-ratio:1;border-radius:50%;background:var(--coral)}
-.spread .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--coral);color:var(--navy);border-radius:4px;padding:1px 6px;margin-bottom:2px}
 .spread .h{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(18px,2.4vw,28px);line-height:1}
 .spread .by{font-size:12px;color:var(--soft)}
 .spread .ing{height:8px;border-radius:4px;background:var(--ink);opacity:.55}
@@ -81,6 +80,9 @@ nav a.cta{background:var(--ink);color:var(--bg)}
 .spread .col{display:grid;gap:5px;align-content:start}
 .spread .l{height:5px;border-radius:3px;background:var(--line)}
 .spread .sub{height:7px;width:60%;border-radius:3px;background:var(--red);margin-top:6px}
+.spread .g{position:relative;display:grid;gap:8px}
+.spread .nr{position:absolute;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--coral);color:var(--navy);font-weight:700;font-size:14px;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg)}
+.spread .nr.tl{left:8px;top:8px}.spread .nr.r{right:0;top:50%;transform:translateY(-50%)}.spread .nr.mid{left:50%;top:-6px;transform:translateX(-50%)}
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
 .steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--coral);color:var(--navy);display:grid;place-items:center;font-weight:700}
@@ -202,18 +204,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <div class="two">
     <div class="spread" aria-label="Skisse av et artikkeloppslag over to sider">
       <div class="pg">
-        <div class="img" style="aspect-ratio:3/2"></div>
-        <span><span class="tag">Overskrift</span></span>
-        <div class="h">Fra hybel til hylle</div>
-        <div class="by">Tekst: Bedriftsnavn UB</div>
-        <div class="ing"></div><div class="ing" style="width:80%"></div>
-        <div class="cols">
+        <div class="img" style="aspect-ratio:3/2"><span class="nr tl">1</span></div>
+        <div class="g" style="gap:4px;padding-right:40px"><span class="nr r">2</span><div class="h">Fra hybel til hylle</div><div class="by">Tekst: Bedriftsnavn UB</div></div>
+        <div class="g" style="padding-right:40px"><span class="nr r">3</span><div class="ing"></div><div class="ing" style="width:80%"></div></div>
+        <div class="cols g" style="padding-top:16px"><span class="nr mid">4</span>
           <div class="col"><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="sub"></div><div class="l"></div><div class="l"></div></div>
           <div class="col"><div class="l"></div><div class="l"></div><div class="img" style="aspect-ratio:3/4"></div></div>
         </div>
       </div>
       <div class="pg">
-        <div class="cols">
+        <div class="cols g" style="padding-top:16px"><span class="nr mid">4</span>
           <div class="col"><div class="sub" style="margin-top:0"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="img" style="aspect-ratio:1"></div><div class="l"></div><div class="l"></div></div>
           <div class="col"><div class="img" style="aspect-ratio:3/4"></div><div class="sub"></div><div class="l"></div><div class="l"></div><div class="l"></div></div>
         </div>
