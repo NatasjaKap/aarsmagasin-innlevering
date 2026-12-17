@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skriveverktøy for årsmagasinet</title>
+<meta name="claude:search" content="Skriveverktøy for studentbedrifter som skriver artikkel til Drivhuset Årsmagasin. Man skriver overskrift, forfatter, ingress, brødtekst med underoverskrifter og bildetekster i egne felt, og ser hele tiden hvor mange ord brødteksten har mot grensen for én eller to sider. Utkastet lagres i nettleseren og kan kopieres eller lastes ned som tekst. Også kalt ordteller, skrivemal eller artikkeleditor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{background:var(--navy);color:#fff}
+.top .lead{color:#fff;opacity:.9;margin-bottom:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:960px){.layout{grid-template-columns:1fr}}
+.editor{display:grid;gap:22px}
+.editor label.f input,.editor textarea{background:var(--bg)}
+.editor textarea{min-height:140px;line-height:1.6}
+.seg{display:inline-flex;background:var(--paper);border-radius:999px;padding:4px;gap:4px}
+.seg button{font:inherit;font-weight:700;border:0;border-radius:999px;min-height:42px;padding:0 18px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button small{font-weight:600;opacity:.8;margin-left:4px}
+@media(max-width:480px){.seg{display:flex}.seg button{flex:1;padding:6px 10px;line-height:1.2}.seg button small{display:block;margin:0}}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--coral);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--coral);color:var(--navy)}}
+.row{display:flex;flex-wrap:wrap;gap:16px 20px}.row>*{flex:1 1 240px}
+.part{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;background:var(--bg)}
+.part .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.part .ph span{font-weight:600;font-size:14px;color:var(--soft)}
+.part input.u{font-family:"DM Serif Display",Georgia,serif;font-size:20px}
+.ing textarea{font-size:18px;min-height:96px}
+.h input{font-family:"DM Serif Display",Georgia,serif;font-size:26px;min-height:56px}
+.lbl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.lbl small{font-weight:600}
+.x{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--soft);cursor:pointer;min-height:40px;padding:0 8px;border-radius:8px}
+.x:hover{color:var(--bad);background:var(--paper)}
+.add{justify-self:start}
+.pic{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+@media(max-width:700px){.pic{grid-template-columns:1fr}}
+.pic label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.pic input{min-height:44px;padding:8px 12px}
+h2.s{font-size:clamp(24px,3vw,32px);margin:18px 0 0}
+
+/* panel */
+.panel{position:sticky;top:84px;background:var(--paper);border-radius:16px;padding:22px;display:grid;gap:16px}
+.panel .w{font-family:"DM Serif Display",Georgia,serif;font-size:64px;line-height:1}
+.panel .w small{font-family:Inter,sans-serif;font-size:16px;color:var(--soft);margin-left:6px}
+.meter{position:relative;height:18px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter .rg{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--coral) 30%,transparent)}
+.meter .fl{position:absolute;left:0;top:4px;bottom:4px;border-radius:5px;background:var(--ink);transition:width .2s}
+.meter.over .fl{background:var(--bad)}
+.st{font-weight:700}
+.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.panel li{display:flex;gap:10px;align-items:flex-start}
+.panel li i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.panel li.on i{background:var(--ok);border-color:var(--ok);color:#fff}
+.panel .acts{display:grid;gap:8px}
+.panel .btn{justify-content:center}
+.saved{font-size:13px;color:var(--soft)}
+.mini{display:none}
+@media(max-width:960px){
+ .panel{position:static}
+ .mini{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--navy);color:#fff;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));gap:14px;align-items:center;font-weight:700}
+ .mini .meter{flex:1;background:rgba(255,255,255,.2)}
+ .mini .meter .fl{background:#fff}
+ .mini .meter.over .fl{background:var(--coral)}
+ body{padding-bottom:64px}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="index.html"><img src="logo-beskaaret.png" alt="Drivhuset" width="873" height="154"><small>Årsmagasin</small></a>
+  <nav aria-label="Sider">
+    <a href="index.html">Guide</a><a href="index.html#mal">Mal</a><a href="index.html#levering">Levering</a><a class="cta" href="skriv.html" aria-current="page">Skriveverktøy</a>
+  </nav>
+</div></header>
+
+<section class="band top" style="padding-block:clamp(28px,4vw,48px)"><div class="wrap">
+  <h1>Skriv artikkelen her</h1>
+  <p class="lead">Skriv i feltene under, så ser du hele tiden hvor mange ord brødteksten har. Bare brødteksten teller med i ordgrensen. Utkastet lagres i denne nettleseren.</p>
+</div></section>
+
+<section class="band"><div class="wrap layout">
+  <div class="editor" id="editor">
+    <div>
+      <div class="lbl" style="margin-bottom:8px">Lengde</div>
+      <div class="seg" role="group" aria-label="Lengde">
+        <button type="button" data-len="1" aria-pressed="true">1 side <small>300–400 ord</small></button>
+        <button type="button" data-len="2" aria-pressed="false">2 sider <small>500–1000 ord</small></button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label class="f">Bedriftsnavn<input type="text" id="bedrift" data-k="bedrift" autocomplete="organization"></label>
+      <label class="f">Forfatter(e)<input type="text" id="forfatter" data-k="forfatter" placeholder="Navn, eller bedriftens navn"></label>
+    </div>
+
+    <label class="f h"><span class="lbl">Overskrift <small id="hc"></small></span><input type="text" id="overskrift" data-k="overskrift" placeholder="Maks 29 tegn"></label>
+
+    <label class="f ing"><span class="lbl">Ingress <small class="note" id="ic">Telles ikke med i ordgrensen</small></span><textarea id="ingress" data-k="ingress" placeholder="2–3 setninger som innleder artikkelen og bygger videre på overskriften."></textarea></label>
+
+    <h2 class="s">Brødtekst</h2>
+    <div id="deler" style="display:grid;gap:14px"></div>
+    <button type="button" class="btn small add" id="addDel">+ Legg til underoverskrift</button>
+
+    <h2 class="s">Bildetekster</h2>
+    <p class="note" style="margin:0">Én rad per bilde. Skriv fullt navn og hvor personene står, og hvem som tok bildet. Send minst 5 bilder, helst flere.</p>
+    <div id="bilder" style="display:grid;gap:12px"></div>
+    <button type="button" class="btn small add" id="addPic">+ Legg til bilde</button>
+  </div>
+
+  <aside class="panel" aria-label="Status">
+    <div>
+      <div class="note">Ord i brødteksten</div>
+      <div class="w"><span id="wn">0</span><small id="wr">av 300–400</small></div>
+    </div>
+    <div class="meter" id="meter"><div class="rg" id="rg"></div><div class="fl" id="fl"></div></div>
+    <div class="st" id="st" role="status"></div>
+    <ul id="list"></ul>
+    <div class="acts">
+      <button type="button" class="btn fill" id="copy">Kopier teksten</button>
+      <button type="button" class="btn" id="dl">Last ned som tekstfil</button>
+      <button type="button" class="btn small" id="sample">Fyll inn eksempel</button>
+      <button type="button" class="btn small" id="reset">Tøm alt</button>
+    </div>
+    <div class="saved" id="saved"></div>
+  </aside>
+</div></section>
+
+<div class="mini" aria-hidden="true"><span id="mn">0 ord</span><div class="meter" id="mmeter"><div class="fl" id="mfl"></div></div><span id="mst"></span></div>
+
+<footer class="band"><div class="wrap">
+  <div><b>Drivhuset Årsmagasin</b><br>Lever alt i en zip-mappe med bedriftens navn til natasja@drivhuset.no</div>
+  <div class="note">Utkastet lagres bare i nettleseren din. Ingenting sendes.</div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const words=s=>(String(s).match(/[\p{L}\p{N}][\p{L}\p{N}'’.,:\-]*/gu)||[]).length;
+const KEY='drivhuset-utkast-v1',HMAX=29,LEN={1:[300,400],2:[500,1000]};
+const blank=()=>({lengde:'1',bedrift:'',forfatter:'',overskrift:'',ingress:'',deler:[{u:'',t:''}],bilder:[{hva:'',pers:'',foto:''}]});
+let S=blank();
+let loaded=false;try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.deler)){S={...blank(),...v};loaded=true}}catch{}
+
+const renderDeler=()=>{
+ $('deler').innerHTML=S.deler.map((d,i)=>`<div class="part">
+  <div class="ph"><span>${i?`Del ${i+1}`:'Første del, før første underoverskrift'}</span><span style="display:flex;align-items:center;gap:6px"><span id="dw${i}"></span>${i?`<button type="button" class="x" data-rm-del="${i}" aria-label="Fjern del ${i+1}">Fjern</button>`:''}</span></div>
+  ${i?`<input type="text" class="u" data-del="${i}" data-f="u" value="${esc(d.u)}" placeholder="Underoverskrift" aria-label="Underoverskrift ${i}">`:''}
+  <textarea data-del="${i}" data-f="t" placeholder="${i?'Brødtekst …':'Start med det viktigste. Du kan også lime inn hele teksten her.'}" aria-label="Brødtekst del ${i+1}">${esc(d.t)}</textarea>
+ </div>`).join('');
+};
+const renderBilder=()=>{
+ $('bilder').innerHTML=S.bilder.map((b,i)=>`<div class="part pic">
+  <label>Bilde ${i+1}: hva skjer i bildet?<input type="text" data-pic="${i}" data-f="hva" value="${esc(b.hva)}"></label>
+  <label>Personer, fra venstre<input type="text" data-pic="${i}" data-f="pers" value="${esc(b.pers)}" placeholder="Fullt navn"></label>
+  <label>Foto<input type="text" data-pic="${i}" data-f="foto" value="${esc(b.foto)}" placeholder="Fotograf"></label>
+  <button type="button" class="x" data-rm-pic="${i}" aria-label="Fjern bilde ${i+1}">Fjern</button>
+ </div>`).join('');
+};
+const fill=()=>{
+ for(const k of ['bedrift','forfatter','overskrift','ingress'])$(k).value=S[k];
+ document.querySelectorAll('[data-len]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.len===S.lengde));
+ renderDeler();renderBilder();update();
+};
+
+let saveT;
+const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));const d=new Date();$('saved').textContent=`Lagret i denne nettleseren kl. ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}catch{$('saved').textContent='Kunne ikke lagre i denne nettleseren. Kopier teksten før du lukker siden.'}},400)};
+
+const update=()=>{
+ const [a,b]=LEN[S.lengde];
+ const per=S.deler.map(d=>words(d.t)),w=per.reduce((x,y)=>x+y,0);
+ per.forEach((n,i)=>{const el=$('dw'+i);if(el)el.textContent=n+' ord'});
+ const top=b*1.2;
+ $('wn').textContent=w;$('wr').textContent=`av ${a}–${b}`;
+ $('rg').style.left=a/top*100+'%';$('rg').style.width=(b-a)/top*100+'%';
+ $('fl').style.width=Math.min(w/top,1)*100+'%';
+ $('mfl').style.width=Math.min(w/b,1)*100+'%';
+ const over=w>b;$('meter').classList.toggle('over',over);$('mmeter').classList.toggle('over',over);
+ const st=!w?'Begynn å skrive':w<a?`${a-w} ord igjen til minimum`:w<=b?`Innenfor grensen, ${b-w} ord til maks`:`${w-b} ord for mye`;
+ $('st').textContent=st;$('st').className='st '+(w>=a&&w<=b?'ok':w>b?'bad':'');
+ $('mn').textContent=`${w} / ${a}–${b} ord`;$('mst').textContent=w>=a&&w<=b?'✓':w>b?'For mye':'';
+ const hl=S.overskrift.length;$('hc').textContent=`${hl} av ${HMAX} tegn`;$('hc').className=hl>HMAX?'bad':hl?'ok':'';
+ const iw=words(S.ingress);$('ic').textContent=iw?`${iw} ord · telles ikke med i ordgrensen`:'Telles ikke med i ordgrensen';
+ const pics=S.bilder.filter(p=>p.hva.trim()).length,subs=S.deler.slice(1).filter(d=>d.u.trim()).length;
+ const items=[
+  [S.overskrift.trim()&&hl<=HMAX,hl>HMAX?`Overskrift: ${hl-HMAX} tegn for lang`:'Overskrift'],
+  [S.forfatter.trim(),'Forfatter'],
+  [S.ingress.trim(),'Ingress'],
+  [subs>0,subs?`Underoverskrifter (${subs})`:'Underoverskrifter'],
+  [w>=a&&w<=b,`Brødtekst innenfor ${a}–${b} ord`],
+  [pics>=5,`Bildetekster (${pics} av minst 5)`]
+ ];
+ $('list').innerHTML=items.map(([ok,t])=>`<li class="${ok?'on':''}"><i>${ok?'✓':''}</i><span>${esc(t)}</span></li>`).join('');
+};
+
+const text=()=>{
+ const L=[`OVERSKRIFT: ${S.overskrift}`,`FORFATTER: ${S.forfatter}`,`BEDRIFT: ${S.bedrift}`,`LENGDE: ${S.lengde==='1'?'1 side':'2 sider'} (${S.deler.reduce((x,d)=>x+words(d.t),0)} ord i brødteksten)`,'',`INGRESS:`,S.ingress,'','BRØDTEKST:',S.deler[0].t];
+ S.deler.slice(1).forEach(d=>L.push('',`UNDEROVERSKRIFT: ${d.u}`,d.t));
+ const p=S.bilder.filter(b=>b.hva.trim()||b.pers.trim()||b.foto.trim());
+ if(p.length){L.push('','BILDETEKSTER:');p.forEach((b,i)=>L.push(`Bilde ${i+1}: ${b.hva}${b.pers?` Fra venstre: ${b.pers}.`:''}${b.foto?` Foto: ${b.foto}`:''}`))}
+ return L.join('\n');
+};
+
+$('editor').addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.k)S[t.dataset.k]=t.value;
+ else if(t.dataset.del)S.deler[+t.dataset.del][t.dataset.f]=t.value;
+ else if(t.dataset.pic)S.bilder[+t.dataset.pic][t.dataset.f]=t.value;
+ else return;
+ update();save();
+});
+$('editor').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.len){S.lengde=t.dataset.len;document.querySelectorAll('[data-len]').forEach(b=>b.setAttribute('aria-pressed',b===t));}
+ else if(t.dataset.rmDel){S.deler.splice(+t.dataset.rmDel,1);renderDeler();}
+ else if(t.dataset.rmPic){S.bilder.splice(+t.dataset.rmPic,1);if(!S.bilder.length)S.bilder.push({hva:'',pers:'',foto:''});renderBilder();}
+ else if(t.id==='addDel'){S.deler.push({u:'',t:''});renderDeler();document.querySelector(`[data-del="${S.deler.length-1}"][data-f="u"]`)?.focus();}
+ else if(t.id==='addPic'){S.bilder.push({hva:'',pers:'',foto:''});renderBilder();document.querySelector(`[data-pic="${S.bilder.length-1}"]`)?.focus();}
+ else return;
+ update();save();
+});
+
+const flash=(b,msg,orig)=>{b.textContent=msg;setTimeout(()=>b.textContent=orig,2200)};
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text());flash(b,'Kopiert! Lim inn i Word','Kopier teksten')}catch{flash(b,'Kunne ikke kopiere','Kopier teksten')}});
+$('dl').addEventListener('click',()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/plain;charset=utf-8'}));
+ a.download=((S.bedrift||'artikkel').replace(/[\\/:*?"<>|]/g,'').trim()||'artikkel')+'.txt';document.body.append(a);a.click();a.remove();
+});
+let armed=null;
+const confirm2=(b,label,go)=>{if(armed===b){armed=null;b.textContent=label;go();return}armed=b;b.textContent='Trykk igjen for å bekrefte';setTimeout(()=>{if(armed===b){armed=null;b.textContent=label}},3000)};
+$('reset').addEventListener('click',e=>confirm2(e.currentTarget,'Tøm alt',()=>{S=blank();fill();save()}));
+$('sample').addEventListener('click',e=>{
+ const go=()=>{S={lengde:'1',bedrift:'Hylla UB',forfatter:'Ingrid Solberg og Jonas Berg',overskrift:'Fra hybel til hylle',
+  ingress:'Tre studenter, én trang hybel og en idé om bedre oppbevaring. Slik ble Hylla til.',
+  deler:[{u:'',t:'Det startet med en bokhylle som ikke fantes. Ingrid hadde flyttet inn på en hybel på tolv kvadratmeter, og det var ikke plass til noe som helst. – Jeg prøvde å finne en hylle som passet over døra, men alt var enten for stort eller for stygt, forteller hun.'},
+  {u:'Fra skisse til prototype',t:'Sammen med Jonas og Amir begynte hun å tegne. Etter noen uker hadde de en hylle i bjørkekryssfiner som kan henges over en dør uten verktøy. Den første prototypen ble laget på verkstedet på skolen.'},
+  {u:'Første salg',t:'Da de la ut et bilde på Instagram, kom de første bestillingene samme kveld. Nå har bedriften solgt over 80 hyller.'}],
+  bilder:[{hva:'Teamet bak Hylla på verkstedet.',pers:'Ingrid Solberg, Jonas Berg og Amir Haddad',foto:'Sara Lie'},{hva:'Hylla montert over en hybeldør.',pers:'',foto:'Jonas Berg'}]};fill();save()};
+ const has=S.overskrift||S.ingress||S.deler.some(d=>d.t.trim());
+ has?confirm2(e.currentTarget,'Fyll inn eksempel',go):go();
+});
+
+fill();
+if(loaded)$('saved').textContent='Utkastet ditt er hentet fra denne nettleseren.';
+}
+</script>
+</body>
+</html>
