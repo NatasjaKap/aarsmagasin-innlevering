@@ -73,7 +73,8 @@ h2.s{font-size:clamp(24px,3vw,32px);margin:18px 0 0}
 
 <header><div class="wrap">
   <a class="logo" href="index.html"><img src="logo-beskaaret.png" alt="Drivhuset" width="873" height="154"><small>Årsmagasin</small></a>
-  <nav aria-label="Sider">
+  <button type="button" class="menu" aria-expanded="false" aria-controls="meny"><i aria-hidden="true"></i>Meny</button>
+  <nav id="meny" aria-label="Sider">
     <a href="index.html">Guide</a><a href="index.html#mal">Mal</a><a href="index.html#levering">Levering</a><a class="cta" href="skriv.html" aria-current="page">Skriveverktøy</a>
   </nav>
 </div></header>
@@ -249,5 +250,6 @@ fill();
 if(loaded)$('saved').textContent='Utkastet ditt er hentet fra denne nettleseren.';
 }
 </script>
+<script src="nav.js"></script>
 </body>
 </html>

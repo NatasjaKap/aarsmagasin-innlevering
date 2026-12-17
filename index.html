@@ -14,7 +14,8 @@
 
 <header><div class="wrap">
   <a class="logo" href="#top"><img src="logo-beskaaret.png" alt="Drivhuset" width="873" height="154"><small>Årsmagasin</small></a>
-  <nav aria-label="Innhold">
+  <button type="button" class="menu" aria-expanded="false" aria-controls="meny"><i aria-hidden="true"></i>Meny</button>
+  <nav id="meny" aria-label="Innhold">
     <a href="#grenser">Grenser</a><a href="#oppsett">Oppsett</a><a href="#tekst">Tekst</a><a href="#bilder">Bilder</a><a href="#mal">Mal</a><a href="#huskeliste">Huskeliste</a><a href="#levering">Levering</a><a class="cta" href="skriv.html">Skriveverktøy</a>
   </nav>
 </div></header>
@@ -285,5 +286,6 @@ $('form').addEventListener('submit',e=>{
 });
 }
 </script>
+<script src="nav.js"></script>
 </body>
 </html>
