@@ -31,7 +31,8 @@ nav a.cta{background:var(--ink);color:var(--bg)}
 .menu i,.menu i::before,.menu i::after{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .2s,background .2s}
 .menu i::before,.menu i::after{content:"";position:absolute;left:0}.menu i::before{top:-6px}.menu i::after{top:6px}
 .menu[aria-expanded=true] i{background:transparent}.menu[aria-expanded=true] i::before{top:0;transform:rotate(45deg)}.menu[aria-expanded=true] i::after{top:0;transform:rotate(-45deg)}
-@media(max-width:1024px){
+@media(min-width:901px) and (max-width:1180px){header .wrap{gap:12px}.logo small{display:none}nav{gap:0}nav a{padding:10px 8px;font-size:14px}}
+@media(max-width:900px){
  header .wrap{position:relative}
  .menu{display:inline-flex}
  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;margin:0;padding:8px max(5vw,16px) 16px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -20px rgba(0,0,0,.4);overflow:visible;max-height:calc(100vh - 64px);overflow-y:auto}
